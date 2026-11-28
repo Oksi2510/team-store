@@ -5,6 +5,7 @@
   border: 1px solid var(--color-border);
   max-width: 300px;
   padding: 15px;
+  position: relative;
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -57,4 +58,27 @@
 
 .meme-card__separator {
   margin: 0 5px;
+}
+
+.meme-card__favorite {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-text-muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transform: transform 0.2s ease;
+}
+
+.meme-card__favorite:hover {
+  transform: scale(1.1);
+}
+
+.meme-card__favorite[aria-pressed='true'] {
+  color: var(--color-text);
 }

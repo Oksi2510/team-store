@@ -2,6 +2,7 @@ import type { MemeCardData } from '../components/meme-card/meme-card';
 import renderMemeList from '../components/meme-list/meme-list';
 import { filterMemes } from '../services/filter-memes';
 import type { MemeFilters } from '../services/filter-memes';
+import { loadFavorites, toggleFavoriteInStorage } from '../services/favorites';
 
 interface CatalogControllerOptions {
   searchInput: HTMLInputElement;
@@ -25,7 +26,15 @@ export default function createCatalogController({
 
   const updateMemeList = (): void => {
     const filteredMemes = filterMemes(memes, filters);
-    renderMemeList(memeListContainer, filteredMemes);
+    const favoriteIds = loadFavorites(localStorage);
+
+    renderMemeList(memeListContainer, filteredMemes, (meme) => ({
+      isFavorite: favoriteIds.includes(meme.id),
+      onToggleFavorite: (id) => {
+        toggleFavoriteInStorage(localStorage, id);
+        updateMemeList();
+      },
+    }));
   };
 
   searchInput.addEventListener('input', () => {

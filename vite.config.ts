@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
 
-export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/team-store/' : '/',
+export default defineConfig(({ mode }) => ({
+  base: mode === 'production' ? '/team-store/' : '/',
 }));

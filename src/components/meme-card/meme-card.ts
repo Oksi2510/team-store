@@ -9,7 +9,12 @@ export interface MemeCardData {
   year: number;
 }
 
-export default function createMemeCard(data: MemeCardData): HTMLElement {
+export interface MemeCardOptions {
+  isFavorite?: boolean;
+  onToggleFavorite?: (id: number) => void;
+}
+
+export default function createMemeCard(data: MemeCardData, options: MemeCardOptions = {}): HTMLElement {
   const card = new ElementHtml('article', 'meme-card');
 
   const image = new ElementHtml('img', 'meme-card__image');
@@ -30,6 +35,14 @@ export default function createMemeCard(data: MemeCardData): HTMLElement {
 
   const year = new ElementHtml('span', 'meme-card__year', String(data.year));
 
+  const favoriteButton = new ElementHtml('button', 'meme-card__favorite', options.isFavorite ? '♥' : '♡');
+  favoriteButton.getHtmlElement().type = 'button';
+  favoriteButton.getHtmlElement().setAttribute('aria-pressed', String(Boolean(options.isFavorite)));
+  favoriteButton.getHtmlElement().setAttribute('aria-label', 'Добавить в избранное');
+  favoriteButton.addEventListener('click', () => {
+    options.onToggleFavorite?.(data.id);
+  });
+
   content.appendChildNode(title);
 
   title.appendChildNode(separator);
@@ -38,6 +51,7 @@ export default function createMemeCard(data: MemeCardData): HTMLElement {
 
   card.appendChildNode(image);
   card.appendChildNode(content);
+  card.appendChildNode(favoriteButton);
 
   return card.getHtmlElement();
 }

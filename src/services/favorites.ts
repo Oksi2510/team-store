@@ -31,3 +31,9 @@ export function loadFavorites(storage: FavoritesStorage): number[] {
 export function saveFavorites(storage: FavoritesStorage, ids: number[]): void {
   storage.setItem(FAVORITES_KEY, JSON.stringify(ids));
 }
+
+export function toggleFavoriteInStorage(storage: FavoritesStorage, id: number): number[] {
+  const ids = toggleFavorite(loadFavorites(storage), id);
+  saveFavorites(storage, ids);
+  return ids;
+}

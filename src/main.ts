@@ -2,6 +2,7 @@ import './style.css';
 import createHeader from './components/header/header';
 import createCatalog from './components/catalog/catalog';
 import createFavoritesPage from './pages/favorites-page';
+import createAbout from './components/about/about';
 import { parseRoute } from './router';
 
 const header = document.querySelector<HTMLDivElement>('#head');
@@ -23,6 +24,12 @@ const renderRoute = (): void => {
 
   if (parseRoute(window.location.hash) === 'favorites') {
     app.append(createFavoritesPage());
+
+    return;
+  }
+
+  if (parseRoute(window.location.hash) === 'about') {
+    app.append(createAbout());
 
     return;
   }
